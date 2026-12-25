@@ -1,0 +1,138 @@
+name: Publish reviewed Python packages
+on:
+  workflow_dispatch:
+    inputs:
+      review_run:
+        description: Successful candidate review run ID from main
+        required: true
+        type: string
+      sha256:
+        description: Independently reviewed SHA-256 of the Python review ZIP
+        required: true
+        type: string
+      destination:
+        description: Registry authorized by the owner
+        required: true
+        type: choice
+        default: inspect
+        options:
+          - inspect
+          - testpypi
+          - pypi
+
+permissions: {}
+concurrency:
+  group: python-release-${{ inputs.destination }}
+  cancel-in-progress: false
+
+jobs:
+  stage:
+    if: github.repository_id == '1511467115' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      package: ${{ steps.package.outputs.name }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Read workflow run metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.review_run }}
+        run: |
+          [[ "$RUN" =~ ^[0-9]+$ ]] || exit 1
+          mkdir -p .work
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" > .work/review.json
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: unsigned-review
+          path: .work/review
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.review_run }}
+      - name: Match approved review, sources, package names and contents
+        id: package
+        env:
+          DIGEST: ${{ inputs.sha256 }}
+          DESTINATION: ${{ inputs.destination }}
+        run: |
+          python scripts/index_release.py stage .work/review/*-python-review.zip .work/python \
+            --sha256 "$DIGEST" --run .work/review.json --repository-id "$GITHUB_REPOSITORY_ID"
+          python -m pip install --only-binary=:all: -r requirements-review.txt
+          twine check --strict .work/python/*
+          check-wheel-contents .work/python/*.whl
+          abi3audit --strict -v .work/python/*.whl
+          if [[ "$DESTINATION" != inspect ]]; then
+            python scripts/index_release.py available "$DESTINATION"
+          fi
+          echo "name=python-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: inputs.destination != 'inspect'
+        with:
+          name: ${{ steps.package.outputs.name }}
+          path: .work/python/*
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: stage
+    if: inputs.destination == 'pypi' || inputs.destination == 'testpypi'
+    environment: ${{ inputs.destination }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: ${{ needs.stage.outputs.package }}
+          path: dist
+      - name: Upload to TestPyPI
+        if: inputs.destination == 'testpypi'
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+        with:
+          repository-url: https://test.pypi.org/legacy/
+          print-hash: true
+      - name: Upload to PyPI
+        if: inputs.destination == 'pypi'
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+        with:
+          print-hash: true
+
+  verify:
+    needs: [stage, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: ${{ needs.stage.outputs.package }}
+          path: dist
+      - name: Compare the registry with the accepted artifacts and install by hash
+        env:
+          DESTINATION: ${{ inputs.destination }}
+        run: |
+          python scripts/index_release.py verify "$DESTINATION" dist
+          index=https://pypi.org/simple
+          if [[ "$DESTINATION" == testpypi ]]; then index=https://test.pypi.org/simple; fi
+          digest=$(sha256sum dist/*manylinux*.whl | cut -d' ' -f1)
+          echo "learnus-sdk==0.1.0rc1 --hash=sha256:$digest" > approved.txt
+          python -m venv .venv
+          .venv/bin/python -I -m pip --isolated install --no-cache-dir --only-binary=:all: \
+            --require-hashes --no-deps --index-url "$index" -r approved.txt
+          .venv/bin/python -I -X utf8 examples/explore.py

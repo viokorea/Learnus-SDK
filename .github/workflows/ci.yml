@@ -1,0 +1,107 @@
+name: SDK checks
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.10'
+      - run: |
+          rustup toolchain install 1.100.1 --profile minimal --component clippy,rustfmt,llvm-tools-preview
+          rustup override set 1.100.1
+          python -m venv .venv
+          source .venv/bin/activate
+          pip install -r requirements-dev.txt
+          python scripts/verify.py quality core
+          cargo install --locked cargo-audit --version 0.23.0
+          cargo audit
+          cargo install --locked cargo-llvm-cov --version 0.9.4
+          cargo llvm-cov -p learnus-core --locked --all-features --ignore-filename-regex '(mock.rs|examples|tests)' --summary-only
+          python scripts/rust_packages.py
+          python scripts/notices.py --check
+          git diff --exit-code -- Cargo.lock
+
+  msrv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: |
+          rustup toolchain install 1.88.0 --profile minimal
+          cargo +1.88.0 test --locked -p learnus-core --all-features
+          cargo +1.88.0 check --locked --workspace --all-targets
+
+  wheel:
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - if: runner.os != 'Linux'
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.10'
+      - if: runner.os != 'Linux'
+        shell: bash
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          rustup override set 1.100.1
+          python -m venv .venv
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            source .venv/Scripts/activate
+          else
+            source .venv/bin/activate
+          fi
+          python -m pip install -r requirements-dev.txt
+          python scripts/verify.py core wheel
+          python -m pip download --only-binary=:all: --dest .work/build-tools -r requirements-build.txt
+          python scripts/rebuild.py --build-tools .work/build-tools
+      - if: runner.os != 'Linux'
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.15'
+      - if: runner.os != 'Linux'
+        shell: bash
+        run: |
+          python scripts/smoke.py --contracts dist/*.whl
+          python scripts/smoke_index.py
+      - if: runner.os == 'Linux'
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE:/sdk" -w /sdk \
+            quay.io/pypa/manylinux_2_28_x86_64@sha256:bebc4d849e2a03ded5255f6ab2bc20accf34e892eb2f2e5d9d8341acf8836058 \
+            bash scripts/manylinux.sh
+          docker run --rm --network none -w /sdk \
+            -v "$GITHUB_WORKSPACE/dist:/sdk/dist:ro" \
+            -v "$GITHUB_WORKSPACE/examples:/sdk/examples:ro" \
+            -v "$GITHUB_WORKSPACE/scripts:/sdk/scripts:ro" \
+            quay.io/pypa/manylinux_2_28_x86_64@sha256:bebc4d849e2a03ded5255f6ab2bc20accf34e892eb2f2e5d9d8341acf8836058 \
+            bash scripts/clean-linux.sh
+      - if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: candidate-${{ matrix.os }}
+          path: |
+            dist/learnus_sdk-*.whl
+            dist/learnus_sdk-*.tar.gz
+            dist/*.build.json
+          if-no-files-found: error
+          retention-days: 7

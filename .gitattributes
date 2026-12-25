@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.whl binary
+*.png binary
+crates/learnus-python/THIRD_PARTY_NOTICES.txt linguist-generated=true

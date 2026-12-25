@@ -1,0 +1,4 @@
+# mypy 2.5 represents a multi-value Literal as a union of singletons. CPython
+# exposes a single Literal. test_types_text_and_context checks its exact values
+# and the annotation on Activity. Keep stubtest's unused-entry check enabled.
+learnus\.Kind

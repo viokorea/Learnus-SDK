@@ -1,0 +1,38 @@
+[build-system]
+requires = ["maturin==1.17.0"]
+build-backend = "maturin"
+
+[project]
+name = "learnus-sdk"
+dynamic = ["version"]
+description = "Unofficial read-only LearnUs SDK with a Rust core"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.txt"]
+requires-python = ">=3.10"
+authors = [{ name = "LearnUs SDK contributors" }]
+keywords = ["learnus", "education", "lms"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: 3 :: Only",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Repository = "https://github.com/viokorea/Learnus-SDK"
+Documentation = "https://github.com/viokorea/Learnus-SDK/blob/main/docs/API.md"
+Issues = "https://github.com/viokorea/Learnus-SDK/issues"
+
+[tool.maturin]
+python-source = "python"
+module-name = "learnus._native"
+bindings = "pyo3"
+strip = true
+
+[tool.ruff]
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+strict = true

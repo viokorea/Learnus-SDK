@@ -1,0 +1,158 @@
+[
+ {
+  "cancel_ns": null,
+  "max_chunk": 65536,
+  "ns": 1125900,
+  "receipt": {
+   "bytes": 1048576,
+   "sha256": "8f990ba0b577b51cf009ea049368c16bbda1b21e1b93be07a824758bb253c39b"
+  },
+  "received": 1048576,
+  "peak_rss": 8888320,
+  "mode": "complete",
+  "mib": 1,
+  "mib_per_s": 888.1783462119193
+ },
+ {
+  "cancel_ns": null,
+  "max_chunk": 65536,
+  "ns": 12071400,
+  "receipt": {
+   "bytes": 1048576,
+   "sha256": "8f990ba0b577b51cf009ea049368c16bbda1b21e1b93be07a824758bb253c39b"
+  },
+  "received": 1048576,
+  "peak_rss": 9043968,
+  "mode": "complete",
+  "mib": 1,
+  "mib_per_s": 82.84043275842073
+ },
+ {
+  "cancel_ns": null,
+  "max_chunk": 65536,
+  "ns": 1409200,
+  "receipt": {
+   "bytes": 1048576,
+   "sha256": "8f990ba0b577b51cf009ea049368c16bbda1b21e1b93be07a824758bb253c39b"
+  },
+  "received": 1048576,
+  "peak_rss": 8855552,
+  "mode": "complete",
+  "mib": 1,
+  "mib_per_s": 709.622480840193
+ },
+ {
+  "cancel_ns": 108000,
+  "max_chunk": 65536,
+  "ns": 16585500,
+  "receipt": null,
+  "received": 1048576,
+  "peak_rss": 9035776,
+  "mode": "cancel",
+  "mib": 1
+ },
+ {
+  "cancel_ns": null,
+  "max_chunk": 65536,
+  "ns": 420289400,
+  "receipt": {
+   "bytes": 67108864,
+   "sha256": "e20a69eca39368572e90b9135738a613838f954987a0b44b6220889c171cbb76"
+  },
+  "received": 67108864,
+  "peak_rss": 9097216,
+  "mode": "complete",
+  "mib": 64,
+  "mib_per_s": 152.27602694714642
+ },
+ {
+  "cancel_ns": null,
+  "max_chunk": 65536,
+  "ns": 573191500,
+  "receipt": {
+   "bytes": 67108864,
+   "sha256": "e20a69eca39368572e90b9135738a613838f954987a0b44b6220889c171cbb76"
+  },
+  "received": 67108864,
+  "peak_rss": 9039872,
+  "mode": "complete",
+  "mib": 64,
+  "mib_per_s": 111.65552873690555
+ },
+ {
+  "cancel_ns": null,
+  "max_chunk": 65536,
+  "ns": 452169700,
+  "receipt": {
+   "bytes": 67108864,
+   "sha256": "e20a69eca39368572e90b9135738a613838f954987a0b44b6220889c171cbb76"
+  },
+  "received": 67108864,
+  "peak_rss": 9203712,
+  "mode": "complete",
+  "mib": 64,
+  "mib_per_s": 141.53978030814537
+ },
+ {
+  "cancel_ns": 13800,
+  "max_chunk": 65536,
+  "ns": 9249200,
+  "receipt": null,
+  "received": 1048576,
+  "peak_rss": 9228288,
+  "mode": "cancel",
+  "mib": 64
+ },
+ {
+  "cancel_ns": null,
+  "max_chunk": 65536,
+  "ns": 1988527900,
+  "receipt": {
+   "bytes": 268435456,
+   "sha256": "8531f9720e3f5ce15fde831a4c677c501b3ef320d4f156c1248299cd9955392d"
+  },
+  "received": 268435456,
+  "peak_rss": 9220096,
+  "mode": "complete",
+  "mib": 256,
+  "mib_per_s": 128.73845018719626
+ },
+ {
+  "cancel_ns": null,
+  "max_chunk": 65536,
+  "ns": 1866731600,
+  "receipt": {
+   "bytes": 268435456,
+   "sha256": "8531f9720e3f5ce15fde831a4c677c501b3ef320d4f156c1248299cd9955392d"
+  },
+  "received": 268435456,
+  "peak_rss": 9281536,
+  "mode": "complete",
+  "mib": 256,
+  "mib_per_s": 137.13808669655563
+ },
+ {
+  "cancel_ns": null,
+  "max_chunk": 65536,
+  "ns": 1988208300,
+  "receipt": {
+   "bytes": 268435456,
+   "sha256": "8531f9720e3f5ce15fde831a4c677c501b3ef320d4f156c1248299cd9955392d"
+  },
+  "received": 268435456,
+  "peak_rss": 8974336,
+  "mode": "complete",
+  "mib": 256,
+  "mib_per_s": 128.75914460270587
+ },
+ {
+  "cancel_ns": 3600,
+  "max_chunk": 65536,
+  "ns": 1339600,
+  "receipt": null,
+  "received": 1064960,
+  "peak_rss": 8974336,
+  "mode": "cancel",
+  "mib": 256
+ }
+]

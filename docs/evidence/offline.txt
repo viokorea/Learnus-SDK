@@ -1,0 +1,138 @@
+SDK verification excerpts · 2026-12-25 UTC
+Core tree 776d3413746b4dbfbf5b5eaf00e767e552255c8e
+Selected lines from local offline runs. Paths, compilation chatter and repeated invocations omitted.
+
+Windows x64 · workspace · Core all features + 1 binding test
+ok  client::tests::body_timeout_and_cancellation_take_precedence_over_disconnect
+ok  client::tests::bounded_large_file_hash_truncation_and_cleanup
+ok  client::tests::cancel_during_retry_and_network_drop
+ok  client::tests::conflicting_download_metadata_or_redirect_must_not_deliver_bytes
+ok  client::tests::default_deny_and_opaque_submission_policy
+ok  client::tests::failed_rediscovery_drops_old_enrollments_and_file_references
+ok  client::tests::grant_for_a_stale_file_does_not_dispatch
+ok  client::tests::late_submission_result_cannot_repopulate_an_updated_index
+ok  client::tests::malformed_expired_truncated_oversized_timeout
+ok  client::tests::metadata_never_falls_back_and_body_rechecks_permissions
+ok  client::tests::redirects_check_each_origin_and_route
+ok  client::tests::response_owns_permit_and_wait_is_cancellable
+ok  client::tests::server_denial_precedes_landing_page_and_redirect_handling
+ok  client::tests::session_probe_is_one_get_never_caches_retries_or_follows_redirects
+ok  client::tests::slower_room_response_cannot_restore_an_older_permission
+ok  client::tests::status_codes_retry_after_and_no_auth_retry
+ok  client::tests::store_isolation_and_no_error_context
+ok  client::tests::unknown_and_zero_length_backed_by_counted_limits
+ok  client::tests::unrepresentable_retry_after_does_not_trigger_more_requests
+ok  colliding_announcements_cannot_overwrite_a_restriction
+ok  deny_without_permission_and_stop_on_callback_error
+ok  explicit_submissions_and_client_isolation
+ok  offline_replay_with_no_route_fallback
+ok  parser::tests::deadline_only_assignment_and_notice_structure
+ok  parser::tests::display_redacts_credential_labels_and_encoded_urls
+ok  parser::tests::distinguish_article_controls_from_a_login_or_locked_post
+ok  parser::tests::expanded_labels_and_repeated_attachments_are_bounded
+ok  parser::tests::hidden_or_disabled_links_are_never_file_candidates
+ok  parser::tests::inconsistent_attachment_authorization_never_yields_a_file
+ok  parser::tests::legacy_class_and_activities
+ok  parser::tests::nested_private_rows_never_become_instructor_files_or_description_text
+ok  parser::tests::restricted_content_and_expiry
+ok  parser::tests::shortcut_keeps_actual_topic_and_due_date_without_grade
+ok  policy::tests::control_and_backoff
+ok  policy_bounds_and_partial_pagination
+ok  replay_rejects_unknown_fields_hosts_and_unbounded_input
+ok  shared_ids_history_unicode_boards_and_partial_success
+ok  terms::tests::authenticated_empty_home_can_still_find_old_classes
+ok  terms::tests::empty_history_is_distinct_from_incomplete_or_expired_history
+ok  terms::tests::four_periods_and_only_explicit_non_calendar_folders
+ok  tests::panic_stays_inside_boundary
+ok  transport::tests::archive_cannot_consume_an_explicitly_denied_success_or_cache_hit
+ok  transport::tests::codes_remain_identical_across_display_serde_and_client
+ok  transport::tests::head_validator_and_same_socket_cookie_separation
+ok  transport::tests::request_retry_is_bounded_even_when_no_headers_arrive
+ok  transport::tests::sensitive_text_and_disallowed_controls
+ok  visible_duplicates_do_not_erase_an_explicit_restriction
+
+Linux x86-64 · 1.88.0 · Core all features and doctests
+test result: ok. 38 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.56s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+Windows x64 · installed Python wheel + CLI + package checks
+3.10.6 · 35 passed in 0.59s
+3.11.16 · 35 passed in 0.55s
+3.12.14 · 35 passed in 0.52s
+3.13.15 · 35 passed in 0.49s
+3.14.7 · 35 passed in 0.53s
+3.15.3 · 35 passed in 0.54s
+CPython version and maximum callback bytes
+3.10.6 65536
+3.11.16 65536
+3.12.14 65536
+3.13.15 65536
+3.14.7 65536
+3.15.3 65536
+
+manylinux 2.28 x86-64 · installed Python wheel + CLI + package checks
+3.10.22 · 35 passed in 0.18s
+3.11.18 · 35 passed in 0.15s
+3.12.16 · 35 passed in 0.14s
+3.13.18 · 35 passed in 0.15s
+3.14.11 · 35 passed in 0.15s
+3.15.3 · 35 passed in 0.16s
+CPython version and maximum callback bytes
+3.10.22 65536
+3.11.18 65536
+3.12.16 65536
+3.13.18 65536
+3.14.11 65536
+3.15.3 65536
+
+Isolated Docker rehearsal · no external network · Twine 7.0.0 and pypiserver 2.4.3
+3 uploaded files match the reviewed SHA-256 values
+Successfully installed learnus-sdk-0.1.0rc1
+No broken requirements found.
+Local upload, digest comparison, indexed installation and example passed.
+
+Windows x64 host · both Archive source branches
+
+Windows migration
+test result: ok. 155 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 12.66s
+test result: ok. 148 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 15.28s
+catalog::tests::local_sample passed
+video::tests::local_ffmpeg passed
+video::ffmpeg_tests::windows_ffmpeg passed
+Isolated desktop startup and two SQLite integrity checks passed
+original seed passed
+migrated read passed
+original read passed
+svelte-check found 0 errors and 0 warnings
+
+macOS migration on Windows
+test result: ok. 155 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 9.95s
+test result: ok. 148 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 15.71s
+catalog::tests::local_sample passed
+video::tests::local_ffmpeg passed
+video::ffmpeg_tests::windows_ffmpeg passed
+Isolated desktop startup and two SQLite integrity checks passed
+original seed passed
+migrated read passed
+original read passed
+svelte-check found 0 errors and 0 warnings
+
+Nine matching Core tests relocated from each app baseline
+terms::tests::authenticated_empty_home_can_still_find_old_classes
+terms::tests::empty_history_is_distinct_from_incomplete_or_expired_history
+terms::tests::four_periods_and_only_explicit_non_calendar_folders
+parser::tests::deadline_only_assignment_and_notice_structure
+parser::tests::distinguish_article_controls_from_a_login_or_locked_post
+parser::tests::legacy_class_and_activities
+parser::tests::nested_private_rows_never_become_instructor_files_or_description_text
+parser::tests::restricted_content_and_expiry
+parser::tests::shortcut_keeps_actual_topic_and_due_date_without_grade
+
+Two new integration tests per app
+learnus::sdk_contract::explicit_restriction_never_enters_the_backup_queue
+learnus::sdk_contract::shared_fixture_preserves_archive_identity_and_wire_format
+
+Reference digest for the 24-byte example
+88f668fbb8bd18232178a725c57c8368e1988f40b82e5f1ec5d3269598d3d109

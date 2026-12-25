@@ -1,0 +1,21 @@
+[package]
+name = "learnus-python"
+version = "0.1.0-rc.1"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+repository = "https://github.com/viokorea/Learnus-SDK"
+keywords = ["learnus", "education", "lms"]
+categories = ["api-bindings"]
+description = "Native LearnUs Python extension"
+publish = false
+
+[lib]
+name = "_native"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+learnus-core = { path = "../learnus-core", version = "=0.1.0-rc.1" }
+pyo3 = { version = "0.30.1", features = ["abi3-py310"] }
+serde = "1"
+serde_json = "1"

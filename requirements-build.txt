@@ -1,0 +1,3 @@
+# Pre-fetch the PEP 517 build environment for the target interpreter.
+maturin==1.17.0
+tomli==2.5.0 ; python_version < "3.11"

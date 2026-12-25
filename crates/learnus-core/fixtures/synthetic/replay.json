@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "pages": {
+    "/": "<div class='course-box'><a class='course-link' href='/course/view.php?id=8'></a><div class='course-title'>2026_11_여름</div></div>",
+    "/local/ubion/user/index.php?year=all&semester=all": "<table class='table-coursemos'><tr><td>참여중인 강좌가 없습니다.</td></tr></table>",
+    "/course/view.php?id=8": "<li class='section'><span class='sectionname'>1주차</span><ul><li class='activity modtype_assign'><div class='activityinstance'><a href='/mod/assign/view.php?id=80'>메모</a></div></li></ul></li>",
+    "/mod/assign/view.php?id=80": "<div id='intro'>점검</div>"
+  }
+}

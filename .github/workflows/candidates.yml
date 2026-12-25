@@ -1,0 +1,44 @@
+name: Review SDK candidate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/main' && github.repository_id == '1511467115'
+    uses: ./.github/workflows/ci.yml
+  review:
+    needs: validate
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: release-review
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: candidate-*
+          path: .work/review
+      - run: |
+          python scripts/index_release.py collect .work/review
+          python scripts/smoke_index.py
+          python -m pip install --only-binary=:all: -r requirements-review.txt
+          twine check --strict dist/learnus_sdk-*.whl dist/learnus_sdk-*.tar.gz
+          check-wheel-contents dist/*.whl
+          abi3audit --strict -v dist/*.whl
+          sha256sum dist/*-python-review.zip | tee -a "$GITHUB_STEP_SUMMARY"
+          echo 'Review only. No registry credentials or publishing steps.'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: unsigned-review
+          path: dist/*-python-review.zip
+          if-no-files-found: error
+          retention-days: 7

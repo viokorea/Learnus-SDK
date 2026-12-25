@@ -1,0 +1,4 @@
+# Local, read-only package validation on CPython 3.12
+abi3audit==0.0.26
+check-wheel-contents==0.6.3
+twine==7.0.0
