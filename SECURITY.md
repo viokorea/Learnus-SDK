@@ -15,11 +15,10 @@ before saving anything. Never put real materials in fixtures or bug reports.
 ## Report privately
 
 Report suspected credential exposure, authorization problems or unsafe
-downloads privately to the repository owner. Use the repository's **Security**
-tab and **Report a vulnerability** when private reporting is enabled. For a
-private checkout use the owner's existing private project contact. If neither
-is available, request a private contact without disclosing the issue. Do not
-post sensitive details to public issues, PRs, logs or CI artifacts.
+downloads using the repository's [private vulnerability reporting form](https://github.com/viokorea/Learnus-SDK/security/advisories/new).
+For a private checkout use the owner's existing private project contact.
+If neither is available, request a private contact without disclosing the
+issue. Do not post sensitive details to public issues, PRs, logs or CI artifacts.
 
 Include the version, platform, affected operation, fixed error code, expected
 behavior and the smallest **invented** reproducer. Omit account details, live
@@ -30,7 +29,7 @@ provider's own session management or support channel to revoke exposed
 credentials. Notify the owner privately. Local `close()` only forgets the
 SDK's references.
 
-The candidate branch is the current maintenance target. No stable or long-term
+The maintenance target is the 0.1 prerelease on `main`. No stable or long-term
 support line has been released. Review any mitigation against a synthetic
 regression before preparing a replacement candidate.
 

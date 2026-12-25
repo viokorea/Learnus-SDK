@@ -19,6 +19,38 @@ def release(monkeypatch: pytest.MonkeyPatch) -> ModuleType:
     return importlib.import_module("index_release")
 
 
+def test_pypi_install_allows_only_reviewed_wheel_hashes(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    root = Path(__file__).resolve().parents[1]
+    monkeypatch.syspath_prepend(str(root / "scripts"))
+    smoke = importlib.import_module("smoke")
+    sums = tmp_path / "approved.txt"
+    lines = [
+        "a" * 64 + "  " + smoke.SDIST,
+        "b" * 64 + "  " + smoke.WHEEL + "win_amd64.whl",
+        "c" * 64 + "  " + smoke.WHEEL + "macosx_11_0_arm64.whl",
+        "d" * 64 + "  " + smoke.WHEEL + "manylinux_2_28_x86_64.whl",
+    ]
+    sums.write_text("\n".join(lines), encoding="ascii")
+    record = smoke.published_requirement(sums).split()
+    assert record[0] == f"learnus-sdk=={smoke.PY_VERSION}"
+    assert len(record) == 4
+    for line in lines:
+        digest, name = line.split()
+        assert (f"--hash=sha256:{digest}" in record) == name.endswith(".whl")
+    altered = tmp_path / "SHA256SUMS"
+    for invalid in (
+        lines[:-1],
+        [*lines, lines[-1]],
+        [*lines[:-1], lines[-1][1:]],
+        [*lines[:-1], lines[-1] + " --extra-index-url"],
+    ):
+        altered.write_text("\n".join(invalid), encoding="ascii")
+        with pytest.raises(ValueError):
+            smoke.published_requirement(altered)
+
+
 def test_run_must_match_successful_manual_review(release: ModuleType) -> None:
     sha = "6" * 40
     run = {

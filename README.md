@@ -18,30 +18,27 @@ school or platform operator.
 | Surface | Evidence and boundary |
 |---|---|
 | Rust | Independent `learnus-core` with default features. Rust 1.88 checked on Linux. An approved Archive host validated one dashboard read after user-driven sign-in on Windows. |
-| Python | `learnus-sdk` 0.1.0rc1, import `learnus`. Installed Windows x64 and manylinux 2.28 x86-64 ABI3 wheels. Synthetic and replay sources only. |
-| CLI | Windows and Linux x64 executables. Read-only synthetic and replay inspector. JSON and human output. |
-| Archive | Both migration branches consume the exact Core version. See [compatibility and rollback](docs/MIGRATION.md). |
-| macOS | Apple Silicon and Intel cross-build evidence only. Native installation, linking, GUI runtime and wheel validation are pending. |
+| Python | [`learnus-sdk` 0.1.0rc1 on PyPI](https://pypi.org/project/learnus-sdk/0.1.0rc1/), import `learnus`. ABI3 wheels for Windows x64, Linux x86-64 (manylinux 2.28) and macOS Apple Silicon. |
+| CLI | Tested on all three wheel platforms. Read-only synthetic and replay inspector with text and JSON output. |
+| Archive | Both migration branches pin the released Core. Windows startup and data compatibility passed. Native macOS app tests remain pending. See [migration and rollback](docs/MIGRATION.md). |
 
 There is no standalone school login in Python or the CLI. Never paste a cookie,
 password or signed URL into the SDK. The examples below are offline and use
-only invented enrollments. Check the [release page](https://github.com/viokorea/Learnus-SDK/releases)
-for published versions and supported targets.
+only invented enrollments. See the [GitHub prerelease](https://github.com/viokorea/Learnus-SDK/releases/tag/v0.1.0-rc.1)
+and [published checksums and test results](docs/evidence/0.1.0rc1/README.md).
 
 ## Quickstart
 
 ### Python
 
-Use a virtual environment with regular CPython 3.10 or later. If the
-[PyPI candidate](https://pypi.org/project/learnus-sdk/0.1.0rc1/) is available
-for your platform, install with `python -m pip install --only-binary=:all: learnus-sdk==0.1.0rc1`.
-The wheel needs no Rust installation. From a checkout with a compatible
-locally reviewed wheel in `dist/`, use the offline command below.
+Use a virtual environment with regular CPython 3.10–3.15. Install the
+prerelease by its exact version. The wheel needs no Rust installation.
 
 ```sh
-python -m pip install --no-index --no-deps --only-binary=:all: --find-links dist learnus-sdk==0.1.0rc1
-python -X utf8 examples/explore.py
+python -m pip install --only-binary=:all: learnus-sdk==0.1.0rc1
 ```
+
+Try this in Python, or run `python -X utf8 examples/explore.py` from a checkout.
 
 ```python
 from learnus import CourseFilter, LearnUsClient
@@ -61,8 +58,10 @@ application, inspect `listing.warning` and `room.warning` for partial results.
 
 ### Rust
 
-From the checkout, run `cargo run --locked -p learnus-core --example explore`.
-For a project beside this checkout, add the following dependency.
+Clone the [release tag](https://github.com/viokorea/Learnus-SDK/tree/v0.1.0-rc.1)
+and run `cargo run --locked -p learnus-core --example explore`. For a project
+beside this checkout, add the following dependency. A [pinned Git dependency](docs/evidence/0.1.0rc1/README.md#rust)
+also works. Core and the CLI are unpublished on crates.io.
 
 ```toml
 [dependencies]
@@ -90,9 +89,12 @@ bounded streaming and lifecycle. Generate local rustdoc with
 
 ### CLI
 
-Install from the checkout with `cargo install --locked --path crates/learnus-cli`
-or invoke `dist/learnus-win32-amd64.exe` or `dist/learnus-linux-x86_64` directly.
-On Linux restore the executable bit after copying if necessary.
+Install the CLI from the tagged source with Cargo. From an existing checkout,
+use `cargo install --locked --path crates/learnus-cli`.
+
+```sh
+cargo install --git https://github.com/viokorea/Learnus-SDK.git --tag v0.1.0-rc.1 --locked learnus-cli
+```
 
 ```sh
 learnus doctor

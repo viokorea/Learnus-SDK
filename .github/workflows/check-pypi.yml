@@ -1,0 +1,28 @@
+name: Check published wheels
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  install:
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        # The local release checks already exercise 3.10–3.15 on Windows and Linux.
+        os: [macos-latest]
+        python: ['3.10', '3.11', '3.12', '3.13', '3.14', '3.15']
+        include:
+          - {os: windows-latest, python: '3.12'}
+          - {os: ubuntu-latest, python: '3.12'}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install from PyPI by hash and run the synthetic example without Rust
+        run: python scripts/smoke.py --pypi

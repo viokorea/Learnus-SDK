@@ -1,10 +1,10 @@
 # LearnUs SDK 0.1.0-rc.1 검증 보고서
 
-2026-12-25 UTC에 진행한 로컬 검증이다. Rust·CLI의 버전 표기는
-`0.1.0-rc.1`, Python 배포명과 버전은 `learnus-sdk==0.1.0rc1`이다.
-검증된 범위는 **Windows x64와 Linux x86-64에서 실행한 로컬 배포 후보**다.
-이 기록에는 Mac 실기기, 독립 로그인, 호스팅된 CI 및 실제 게시 결과가 포함되지 않는다.
-후속 결과는 [CI](https://github.com/viokorea/Learnus-SDK/actions)와 [릴리스](https://github.com/viokorea/Learnus-SDK/releases)에서 확인한다.
+2026-12-25 UTC에 [PyPI에 `learnus-sdk==0.1.0rc1`](https://pypi.org/project/learnus-sdk/0.1.0rc1/)과
+[GitHub 사전 릴리스 `v0.1.0-rc.1`](https://github.com/viokorea/Learnus-SDK/releases/tag/v0.1.0-rc.1)을 공개했다.
+Windows x64, Linux x86-64와 macOS Apple Silicon에서 SDK를 실행했다.
+Python·CLI 단독 학교 로그인과 macOS용 Archive 앱 실행은 검증하지 못했다.
+[게시 기록과 파일별 SHA-256](evidence/0.1.0rc1/README.md)에서 검토한 소스와 배포물을 확인할 수 있다.
 
 [시작하기](../README.ko.md) · [API](API.md) · [기준 조사](baseline.md) ·
 [설계 결정](DECISIONS.md) · [앱 마이그레이션과 복구](MIGRATION.md) ·
@@ -16,21 +16,22 @@
 | 명세서 항목 | 상태 | 근거와 경계 |
 |---|---|---|
 | 독립 Rust SDK | 통과 | 기본 기능만으로 빌드, 테스트, 문서 예제와 외부 프로젝트 사용. GUI·SQLite·Drive·FFmpeg·PyO3 의존성 0개. |
-| Python 설치 및 실행 | Windows·Linux 통과 | 각 플랫폼에서 새 환경의 일반 CPython 3.10~3.15로 실제 wheel 설치, import 및 예제 실행. macOS 미검증. |
+| Python 설치 및 실행 | 세 플랫폼 통과 | Windows와 Linux의 일반 CPython 3.10~3.15에서 PyPI 직접 설치, import 및 예제 실행. macOS Apple Silicon에서 게시한 것과 같은 wheel로 3.10·3.15 설치 및 계약 검사 통과. |
 | Rust·Python·CLI 계약 | 합성 입력 통과 | 고정 입력 18개에서 세 결과를 정규화해 비교. 오류 코드, 경고, 제출물 선택, 파일 영수증 포함. 별도 replay 입력과 제한 표시도 검사했다. |
 | 기존 앱과 저장 데이터 | Windows 통과, Mac 실기기 대기 | 두 앱 작업 트리가 같은 Core를 사용한다. Windows에서 각 151개 테스트, 앱 시작 및 원본 → 변경 후 → 원본 데이터 왕복 통과. 교차 빌드와 실기기 결과를 아래에 구분했다. |
 | 정상 인증 | 데스크톱 단일 확인 성공, standalone 차단 | 소유자의 승인과 직접 로그인으로 Windows에서 대시보드만 한 번 확인했다. 독립 세션 전달 계약은 확인되지 않았다. |
 | 권한·세션·취소·보안 | 로컬 검사 통과 | 루프백 실패 주입, 기본 저장 거부, 응답 제한, 세션 분리, 오래된 참조 폐기, 산출물 정적 검사. 실서비스의 모든 동작이나 보안을 보증할 수 없다. |
 | 성능 및 원자료 | 측정 목표 충족 | 원본 대비 Core p95 −13.26%, 처리량 +16.28%, 프로세스 최대 메모리 +2.46%. 1~256 MiB 스트림 검사. |
-| CI·문서·배포 후보 | 로컬 검증, 호스팅 실행 대기 | 워크플로 정의 및 actionlint, 한·영 예제, API·위협 모델·ADR, 패키지와 체크섬. 게시·서명 작업 없음. |
-| 공개와 승인 | 분리 완료 | 소유자가 SDK 추출 권리와 MIT를 확인했다. 학교 자료는 본인에게 저장이 허용된 개인 백업만 안내한다. 외부 공개, 게시, 추가 실사용에는 별도 결정이 필요하다. |
+| CI·문서·배포 후보 | 통과 | [일반 CI 5개](https://github.com/viokorea/Learnus-SDK/actions/runs/51828189173), [후보 검토 6개](https://github.com/viokorea/Learnus-SDK/actions/runs/51829080316), 한·영 예제, API·위협 모델·ADR, 배포 파일과 체크섬을 확인했다. |
+| 공개와 승인 | SDK 소스와 Python 후보 공개 | 소유자가 추출 권리와 MIT를 확인하고 SDK 공개와 PyPI·GitHub 후보 배포를 승인했다. Rust 패키지와 비공개 앱 변경은 로컬에 유지했다. 학교 자료는 본인에게 저장이 허용된 개인 백업만 안내한다. |
 
 ## 소스와 변경 경계
 
-- 로컬 배포 묶음의 `CANDIDATE.json`에 전체 소스 커밋, Cargo 패키지 커밋과
-  Core 트리 ID를 기록한다. 앱이 고정한 시점과 패키지 빌드 시점 사이
-  `crates/`에서 Python 타입 선언, 배포 정보, 문서, 의존성 고지만 변경했다. Core 트리는 동일한
-  `776d3413746b4dbfbf5b5eaf00e767e552255c8e`다.
+- 두 앱과 공개 태그, 배포 휠은 같은 [SDK 커밋](https://github.com/viokorea/Learnus-SDK/commit/11e9f6d9ab702e8ea237225a7b3452a6f06a608a)
+  `11e9f6d9ab702e8ea237225a7b3452a6f06a608a`을 사용했다. Core 트리 ID는
+  `776d3413746b4dbfbf5b5eaf00e767e552255c8e`다. 로컬 검토 묶음의
+  `CANDIDATE.json`에는 문서와 검증 도구를 포함한 소스 커밋, Cargo 패키지
+  커밋과 Core 트리 ID를 구분해 기록한다.
 - 원본 두 비공개 작업 트리의 원격 브랜치와 기준 커밋을 대조했다.
   앱의 커밋 기록은 비공개로 유지한다. [의존성 고정과 호출부 매핑](MIGRATION.md)을 참고한다.
 - `crates/learnus-core/src`에서 `client.rs`가 세션과 발견한 항목을,
@@ -61,7 +62,8 @@ Archive 로그인·작업 어댑터 ──────┘                 ↳ �
 | Linux x86-64 | Docker의 고정 manylinux 2.28 이미지. Rust 1.100.1과 최소 1.88.0에서 잠금 파일 사용. 1.88.0으로 Core 전체 기능 테스트 및 workspace 모든 대상 check 통과. |
 | 설치한 Windows wheel | `cp310-abi3-win_amd64`. CPython 3.10.6, 3.11.16, 3.12.14, 3.13.15, 3.14.7, 3.15.3. 새 venv마다 PATH에서 Rust 도구를 제외했다. |
 | 설치한 Linux wheel | `cp310-abi3-manylinux_2_28_x86_64`. CPython 3.10.22, 3.11.18, 3.12.16, 3.13.18, 3.14.11, 3.15.3. 별도의 네트워크 차단 컨테이너에서 Rust 부재와 Linux CLI까지 확인했다. |
-| macOS | Windows 호스트에서 Apple Silicon과 Intel 두 대상의 SDK workspace check, Core 빌드, 앱 Rust 라이브러리 생성, 앱 테스트와 인증 예제 check 통과. 두 대상의 앱 라이브러리와 실행 파일에 대해 릴리스 설정의 cargo check도 통과했다. 네이티브 링크·실행, 실제 wheel, WKWebView, 키체인과 미디어 동작은 미확인이다. |
+| macOS Apple Silicon 네이티브 SDK | [호스팅 환경](https://github.com/viokorea/Learnus-SDK/actions/runs/51829080316/job/160239408369)에서 Rust Core, CLI, `cp310-abi3-macosx_11_0_arm64` 휠 설치와 실행, CPython 3.10.11·3.15.3 테스트, sdist 재빌드를 확인했다. |
+| macOS 교차 검사 | Windows 호스트에서 Apple Silicon과 Intel 두 대상의 SDK workspace check, Core 빌드, 앱 Rust 라이브러리 생성, 앱 테스트와 인증 예제 check 통과. 두 대상의 앱 라이브러리와 실행 파일에 대해 릴리스 설정의 cargo check도 통과했다. Intel Mac 네이티브 실행 및 두 아키텍처의 Archive 앱 링크·실행, WKWebView, 키체인과 미디어 동작은 미확인이다. |
 
 - 기본 Core 44개, 전체 기능 Core 46개(단위 38, 공개 API 4, replay 4)와
   문서 예제 2개가 각각 통과했다. 두 구성의 중복 테스트를 합산하지 않았다.
@@ -69,13 +71,18 @@ Archive 로그인·작업 어댑터 ──────┘                 ↳ �
   처리, rustdoc 경고 오류 처리, Ruff와 mypy strict를 실행했다.
   Windows에서 `cargo test --locked -p learnus-core --all-features --lib -- --test-threads=8`을
   10회 반복해 매번 38개가 통과했다.
-- Windows와 Linux의 일반 CPython 3.10~3.15, 총 12개 환경에서 설치된
+- 출시 태그에서 Windows와 Linux의 일반 CPython 3.10~3.15, 총 12개 환경에서 설치된
   wheel로 각각 pytest 35개를 통과했다. 이 중 10개는 Python·CLI·계약·replay, 19개는 배포물 검사,
   6개는 검토 기록과 패키지 게시 조건 검사다.
   18개 비교 사례는 단일 계약 테스트 내부의 비교 횟수다.
   [계약 코드](../tests/test_contract.py)에서 Rust 결과, dataclass와 CLI의
   JSON 및 종료 코드를 비교한다. [replay 검사](../tests/test_replay.py)는
   새 입력과 접근 거부를 별도로 검증한다.
+- 게시 후 위 12개 환경에서 `python scripts/smoke.py --pypi --contracts`를 실행했다.
+  임시 가상환경마다 새로 내려받은 휠의 해시를 검사한 뒤 설치하고 예제와 `pip check`,
+  체크섬 파일 오류 검사 1건을 추가한 pytest 36개를 모두 통과했다.
+  [게시 후 설치 검사](https://github.com/viokorea/Learnus-SDK/actions/workflows/check-pypi.yml)는
+  소스 빌드 없이 공개 PyPI에서 직접 설치하는 과정을 별도로 실행한다.
 - 설치된 두 Python 모듈을 `mypy.stubtest`로 대조해 확장의 내보내기 목록과
   상속 제한 누락을 수정했다. mypy 2.5가 다중 값 `Literal`을 합집합으로
   표현해 생기는 `learnus.Kind` 한 항목은 [대조 예외](../tests/stubtest-allowlist.txt)로
@@ -181,11 +188,23 @@ python scripts/check_apple.py --archive-port $env:ARCHIVE_MACOS_PATH
 python scripts/check_apple.py --arch x86_64 --archive-port $env:ARCHIVE_MACOS_PATH
 ```
 
-Mac 실기기에서는 `python scripts/verify.py core wheel`,
-`python scripts/rebuild.py --build-tools .work/build-tools`와 [앱 실행](MIGRATION.md)이 남았다. 두 OS 앱의
-회귀 및 원본으로 복귀하는 방법은 같은 문서에 있다.
+Mac에서 SDK 검증을 재현하려면 `python scripts/verify.py core wheel`과
+`python scripts/rebuild.py --build-tools .work/build-tools`를 실행한다.
+비공개 [macOS 앱 실행](MIGRATION.md)은 별도로 남았다. 두 OS 앱의 회귀
+검사 및 원본으로 복귀하는 방법은 같은 문서에 있다.
 
-## 배포 후보와 승인
+## 공개 배포와 검증
+
+[사전 검사](https://github.com/viokorea/Learnus-SDK/actions/runs/51832034916)에서
+세 플랫폼 빌더가 만든 Python 파일만 담은 검토 ZIP과 커밋을 대조했다.
+[PyPI 게시 및 검증](https://github.com/viokorea/Learnus-SDK/actions/runs/51832138731)은
+보호된 `pypi` 환경에서 Trusted Publishing을 사용했다. 공개 후 두 사이트에서
+각각 받은 휠 세 개와 sdist 한 개가 전부 [검토한 SHA-256](evidence/0.1.0rc1/SHA256SUMS)과 일치했다.
+PyPI의 파일 네 개에 대해 GitHub 저장소, `release.yml`, 환경과 게시 증명을 확인했다.
+공개 태그를 지정한 별도 Rust 프로젝트와 `cargo install --git`으로 설치한
+CLI에서도 합성 예제 파일의 길이와 해시가 일치했다.
+
+## 로컬 묶음과 게시 연습
 
 `dist/`의 로컬 검토 묶음에는 소스 스냅숏, Core·CLI 두 Cargo 패키지,
 Windows·Linux 실행 파일과 ABI3 wheel, 공통 sdist, 빌드 기록 2개,
@@ -209,7 +228,7 @@ LICENSE, 제3자 고지 ZIP, 후보 매니페스트와 SHA256SUMS가 들어간�
 예제를 실행했다. 별도의 [배포 연습](../scripts/rehearse_index.sh)에서는
 외부망을 차단한 Docker 컨테이너 내부에서 Twine 7.0.0으로 pypiserver 2.4.3에
 세 파일을 올렸다. 세 해시를 원본과 대조하고 새 환경에 설치한 뒤
-`pip check`와 예제가 통과했다. 실제 공개 인덱스 설치는 게시 이후에 검증해야 한다.
+`pip check`와 예제가 통과했다. 이 연습 결과와 공개 인덱스의 설치 결과는 따로 기록했다.
 
 [게시 검사](../scripts/index_release.py)는 로컬 검토 ZIP에서 Python 파일만
 선택했다. 이 묶음은 게시에 사용할 수 없다. 실제 게시에는 세 플랫폼에서
@@ -230,6 +249,6 @@ MPL 의존성 4개의 원본 링크와 잠금 파일의 SHA-256 일치를 확인
 [학교의 저작권 안내](https://www.yonsei.ac.kr/bbs/sc/58/945000/artclView.do)와
 [사용 제한](../SECURITY.md)을 함께 검토했다. 자료에 대한 개인별 저장 권한이나
 별도 로그인 연동 허용 여부는 이 검사로 판정할 수 없다.
-[배포 체크리스트](RELEASE.md)에 따라 소유자가 외부 공개, 패키지
-게시, 서명 및 추가 실서비스 검증을 별도로 결정한다. Rust 패키지는 로컬에서
-검증하고 Cargo의 게시 설정을 꺼 두었다. 앱 저장소는 공개 대상에서 제외한다.
+[배포 체크리스트](RELEASE.md)에 따라 추가 배포나 실서비스 검증은 소유자가
+별도로 결정한다. Rust 패키지는 로컬에서 검증하고 Cargo의 게시 설정을 꺼 두었다.
+앱 저장소와 이전 비공개 기록은 공개 대상에서 제외했다.

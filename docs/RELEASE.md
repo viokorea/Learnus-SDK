@@ -1,7 +1,10 @@
 # Building and reviewing a candidate
 
-Version `0.1.0-rc.1` is the local, unsigned review candidate. The Python equivalent is
-`0.1.0rc1`. Core and the CLI can be packaged locally with publication disabled.
+[Python 0.1.0rc1](https://pypi.org/project/learnus-sdk/0.1.0rc1/) was published
+from [v0.1.0-rc.1](https://github.com/viokorea/Learnus-SDK/releases/tag/v0.1.0-rc.1).
+See the [release checks and SHA-256 values](evidence/0.1.0rc1/README.md).
+The unsigned local review ZIP is separate from the published Python files.
+Core and the CLI can be packaged locally with publication disabled.
 The extension crate is an internal wheel build input. The shell examples
 perform local checks. The rehearsal uses an isolated local server. The final
 section describes a manual registry operation requiring explicit approval.
@@ -10,8 +13,8 @@ section describes a manual registry operation requiring explicit approval.
 
 Use a clean SDK checkout with LF files, separate from the private app.
 Follow [the development setup](../CONTRIBUTING.md). The tested tools were
-Rust 1.100.1, maturin 1.17.0, regular x64 CPython 3.10 and Docker for the Linux
-image. Use an empty `dist` directory per candidate. Save older review bundles
+Rust 1.100.1, maturin 1.17.0, regular CPython 3.10 on x64 and Apple Silicon,
+and Docker for the Linux image. Use an empty `dist` directory per candidate. Save older review bundles
 outside the working directory. Do not combine SDK versions.
 
 For the Windows or native Apple Silicon wheel in a disposable venv run
@@ -147,8 +150,8 @@ executables stay on the build host. The review job checks the records against
 the tracked build inputs and assembles a Python-only ZIP with a manifest.
 The larger local SDK review ZIP cannot be substituted for this ZIP. Configure
 required reviewers and access control on the host before enabling that workflow.
-An environment name alone cannot enforce a reviewer. Hosted runs have not
-been performed in this local verification.
+An environment name alone cannot enforce a reviewer. The [first hosted review](https://github.com/viokorea/Learnus-SDK/actions/runs/51829080316)
+used an owner review and main-only deployments.
 
 Before any public or registry action, the owner and maintainer should
 
@@ -189,6 +192,13 @@ process and issue a new version. Never silently reuse a published version.
 See [desktop rollback](MIGRATION.md) for application recovery.
 
 ## First Python release
+
+**The first upload is complete.** The workflow deliberately stops if the
+project already exists. Do not repeat the pending publisher setup or try to
+upload this version again. For a future version, first review project ownership,
+the existing trusted publisher and its environment protection. A separate
+change must check that the new version is unused on the owned project while
+keeping the review, approval and artifact checks below.
 
 The owner must first approve the repository, destination, package name and
 version. A PyPI release makes the source distribution and wheels public.
@@ -287,6 +297,12 @@ is needed in that job.
    using the approved Linux wheel digest and executes the example. Preserve
    its result and the reviewed digest. Manually verify other target platforms
    with the matching hash before declaring broader support.
+
+After release, commit the reviewed manifest as `docs/evidence/VERSION/SHA256SUMS`
+with the Python version in the path. Run `python scripts/smoke.py --pypi` from
+this checkout or dispatch [Check published wheels](../.github/workflows/check-pypi.yml).
+This read-only check needs no publishing permissions. It installs by exact
+version and SHA-256, rejects source builds and runs the example in a fresh venv.
 
 This workflow does not publish Rust crates, create GitHub releases, change
 repository visibility or transfer Archive data.

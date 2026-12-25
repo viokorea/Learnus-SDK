@@ -11,21 +11,21 @@
 | 환경 | 확인한 동작 |
 |---|---|
 | Rust | Core 독립 빌드와 테스트, Linux Rust 1.88 검사. Windows에서는 소유자가 공식 로그인 창에서 인증한 뒤 대시보드만 한 번 조회해 연결을 확인했습니다. |
-| Python | Windows x64와 manylinux 2.28 x86-64용 ABI3 휠의 실제 설치·실행을 검증했습니다. 배포명은 `learnus-sdk`, import 이름은 `learnus`입니다. |
-| CLI | Windows와 Linux x64에서 합성 예제, 로컬 입력, 일반 출력과 JSON 출력을 확인했습니다. |
-| Archive | Windows와 macOS 개발 브랜치에 같은 Core를 연결했습니다. [마이그레이션과 복구](docs/MIGRATION.md)를 참고하세요. |
-| macOS | Apple Silicon과 Intel 대상 교차 빌드와 타입 검사를 수행했습니다. Mac 실기기에서의 링크·설치·GUI 실행과 휠 검증은 남아 있습니다. |
+| Python | [PyPI의 `learnus-sdk` 0.1.0rc1](https://pypi.org/project/learnus-sdk/0.1.0rc1/)을 `learnus`로 불러옵니다. Windows x64, Linux x86-64(manylinux 2.28), macOS Apple Silicon용 ABI3 휠을 제공합니다. |
+| CLI | 위 세 환경에서 합성 예제, 로컬 입력, 일반 출력과 JSON 출력을 확인했습니다. |
+| Archive | 두 앱의 개발 브랜치가 공개된 같은 Core를 사용합니다. Windows에서는 앱 시작과 데이터 호환성을 확인했습니다. macOS에서 앱 실행은 미검증입니다. [마이그레이션과 복구](docs/MIGRATION.md)를 참고하세요. |
 
-Python과 CLI에서 학교에 직접 로그인하는 기능은 제공하지 않습니다. 비밀번호, 쿠키, 서명된 URL을 입력하지 마세요. 아래 예제는 합성 데이터만 사용하고 외부에 접속하지 않습니다. 게시된 버전과 지원 환경은 [릴리스](https://github.com/viokorea/Learnus-SDK/releases)에서 확인하세요.
+Python과 CLI에서 학교에 직접 로그인하는 기능은 제공하지 않습니다. 비밀번호, 쿠키, 서명된 URL을 입력하지 마세요. 아래 예제는 합성 데이터만 사용하고 외부에 접속하지 않습니다. [GitHub 사전 릴리스](https://github.com/viokorea/Learnus-SDK/releases/tag/v0.1.0-rc.1)와 [체크섬 및 설치 검증 기록](docs/evidence/0.1.0rc1/README.md)에서 배포 파일과 검증 범위를 확인할 수 있습니다.
 
 ## Python 시작하기
 
-일반 CPython 3.10 이상의 가상환경에서 시작합니다. 사용하는 운영체제의 휠이 [PyPI](https://pypi.org/project/learnus-sdk/0.1.0rc1/)에 게시되면 `python -m pip install --only-binary=:all: learnus-sdk==0.1.0rc1`로 설치할 수 있습니다. 휠을 설치하는 컴퓨터에는 Rust가 필요하지 않습니다. 소스 체크아웃의 `dist/`에 검토한 휠이 있으면 아래 명령으로 오프라인 설치합니다.
+일반 CPython 3.10~3.15 가상환경에서 후보 버전을 지정해 설치하세요. 휠을 설치할 때 Rust가 필요하지 않습니다.
 
 ```sh
-python -m pip install --no-index --no-deps --only-binary=:all: --find-links dist learnus-sdk==0.1.0rc1
-python -X utf8 examples/explore.py
+python -m pip install --only-binary=:all: learnus-sdk==0.1.0rc1
 ```
+
+Python에서 아래 코드를 실행하거나 SDK 저장소에서 `python -X utf8 examples/explore.py`를 실행하세요.
 
 ```python
 from learnus import CourseFilter, LearnUsClient
@@ -44,7 +44,7 @@ with LearnUsClient.synthetic() as client:
 
 ## Rust 시작하기
 
-SDK 루트에서 `cargo run --locked -p learnus-core --example explore`를 실행합니다. SDK와 같은 상위 폴더에 있는 별도 프로젝트라면 다음 의존성을 추가하세요.
+[릴리스 태그](https://github.com/viokorea/Learnus-SDK/tree/v0.1.0-rc.1)를 체크아웃하고 SDK 루트에서 `cargo run --locked -p learnus-core --example explore`를 실행합니다. SDK와 같은 상위 폴더에 있는 별도 프로젝트라면 다음 의존성을 추가하세요. [Git 태그로 고정](docs/evidence/0.1.0rc1/README.md#rust)해도 됩니다. Core와 CLI는 crates.io에 게시하지 않았습니다.
 
 ```toml
 [dependencies]
@@ -70,7 +70,11 @@ fn main() -> Result<()> {
 
 ## CLI 시작하기
 
-`cargo install --locked --path crates/learnus-cli`로 설치하거나 `dist/learnus-win32-amd64.exe` 또는 `dist/learnus-linux-x86_64`를 직접 실행합니다. Linux에서 파일을 복사한 뒤 실행 권한을 확인하세요.
+Cargo로 공개 태그에서 CLI를 설치하세요. 이미 소스를 내려받았다면 `cargo install --locked --path crates/learnus-cli`로 설치해도 됩니다.
+
+```sh
+cargo install --git https://github.com/viokorea/Learnus-SDK.git --tag v0.1.0-rc.1 --locked learnus-cli
+```
 
 ```sh
 learnus doctor

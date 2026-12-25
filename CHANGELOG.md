@@ -1,9 +1,11 @@
 # Changelog
 
-## 0.1.0-rc.1 · unreleased
+## 0.1.0-rc.1 · 2026-12-25 UTC
 
 Rust and CLI use `0.1.0-rc.1`. Python distribution `learnus-sdk` uses
-`0.1.0rc1` and imports as `learnus`.
+`0.1.0rc1` and imports as `learnus`. [PyPI](https://pypi.org/project/learnus-sdk/0.1.0rc1/)
+and [GitHub](https://github.com/viokorea/Learnus-SDK/releases/tag/v0.1.0-rc.1)
+carry three wheels and one sdist. See the [release checks](docs/evidence/0.1.0rc1/README.md).
 
 ### Added
 
@@ -33,10 +35,10 @@ Rust and CLI use `0.1.0-rc.1`. Python distribution `learnus-sdk` uses
 
 ### Known limits
 
-Standalone live authentication is unavailable. Native macOS execution, linked
-app and wheel installation remain unverified. The [verification report](docs/VERIFICATION.md)
-details the measurements and outstanding release gates. No registry or public
-release has been made.
+Standalone live authentication is unavailable. The SDK was tested natively on
+macOS Apple Silicon. Archive still needs native macOS app testing. Intel Mac
+support remains unverified. The Rust crates remain unpublished. See the
+[verification report](docs/VERIFICATION.md) for the tested scope.
 
 See [versioning and deprecation](docs/DECISIONS.md#5-compatibility-and-versions)
 before changing an API, a serialized field or a persisted key.

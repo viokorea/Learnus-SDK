@@ -6,6 +6,8 @@ SDK를 직접 참조하도록 바꿨다. 아래 검사는 실제 사용자 라�
 
 Windows와 macOS 모두 원본과 SDK 통합용 브랜치를 분리했다.
 원본 및 통합 커밋의 식별자는 앱의 비공개 작업 기록에서 관리한다.
+[Apple Silicon SDK 검사](evidence/0.1.0rc1/README.md)는 공개 SDK만 실행했다.
+비공개 Archive 앱의 macOS 실행 결과는 아직 없다.
 
 ## 의존성 고정
 
@@ -14,8 +16,9 @@ Windows와 macOS 모두 원본과 SDK 통합용 브랜치를 분리했다.
 `../../../Learnus-SDK/crates/learnus-core`의 버전 `=0.1.0-rc.1`을 참조한다.
 일반 빌드는 `archive`, 개발용 의존성만 `loopback-tests`를 켠다.
 
-- `desktop/learnus-sdk.lock.json`에 검토한 SDK 커밋을 기록한다. 이후 문서, 검증 도구와
-  Python 확장 모듈의 타입 선언 및 패키징이 바뀌어도 동일한 Core 내용을 검사한다.
+- 두 앱의 `desktop/learnus-sdk.lock.json`은 공개 태그 [v0.1.0-rc.1](https://github.com/viokorea/Learnus-SDK/tree/v0.1.0-rc.1)의 커밋
+  `11e9f6d9ab702e8ea237225a7b3452a6f06a608a`를 가리킨다. SDK 문서와
+  검증 도구가 바뀌어도 Core가 고정된 원본과 일치하는지 확인한다.
 - Git의 `crates/learnus-core` 트리 ID는
   `776d3413746b4dbfbf5b5eaf00e767e552255c8e`다.
 - `scripts/verify-sdk.mjs`는 Core 파일의 정렬된 상대경로와 SHA-256을 다시

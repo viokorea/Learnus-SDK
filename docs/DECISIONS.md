@@ -139,3 +139,13 @@ one sdist and a manifest. CI builds and tests the Rust packages locally on
 the runner and excludes them from uploads. The local release process builds a source snapshot from tracked
 Git files and records binary, wheel and source hashes. These are unsigned
 review artifacts. See the [release checklist](RELEASE.md).
+
+## 7. Verification after publication
+
+The [published release](evidence/0.1.0rc1/README.md) preserves the exact
+reviewed Git revision. Store its distribution hashes separately from local
+rebuilds. That lets an independent installation check reject unexpected
+downloads before importing the extension. A read-only manual workflow runs
+that check without access to the publishing environment. Keep ordinary
+fixture tests independent of the public registry's release state so future
+versions can be developed and tested before they exist on PyPI.
